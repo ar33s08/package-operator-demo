@@ -149,10 +149,12 @@
             <label class="check-label"><input type="checkbox" name="estate-item" value="estate_liquidity"> Estate liquidity plan</label>
             <button class="button primary" type="submit">Evaluate checklist</button>
           </form>
-          <div class="card result-card" id="estate-result" aria-live="polite">
+          <div class="card result-card">
             <h2>Checklist result</h2>
-            <p>Complete the checklist to see completion status.</p>
             <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="estate-progress"></div></div>
+            <div id="estate-result" aria-live="polite">
+              <p>Complete the checklist to see completion status.</p>
+            </div>
             <ul id="estate-missing"></ul>
           </div>
         </div>
