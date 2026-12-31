@@ -109,8 +109,9 @@
   }
 
   function showView(view) {
+    const requestedView = view === 'demo' ? 'overview' : view;
     const validViews = $$('.view').map((section) => section.id.replace('view-', ''));
-    const target = validViews.includes(view) ? view : 'overview';
+    const target = validViews.includes(requestedView) ? requestedView : 'overview';
     $$('.view').forEach((section) => {
       const active = section.id === `view-${target}`;
       section.hidden = !active;
@@ -121,8 +122,13 @@
       button.classList.toggle('active', active);
       button.setAttribute('aria-pressed', String(active));
     });
-    if (location.hash !== `#${target}`) {
-      history.replaceState(null, '', `#${target}`);
+    const hashTarget = view === 'demo' ? 'demo' : target;
+    if (location.hash !== `#${hashTarget}`) {
+      history.replaceState(null, '', `#${hashTarget}`);
+    }
+    if (view === 'demo') {
+      const demoCard = $('#view-overview .demo-card');
+      if (demoCard) demoCard.scrollIntoView({ block: 'start' });
     }
   }
 
